@@ -20,27 +20,29 @@ exports.createHackService = async (user, body) => {
 
 exports.getHacksByTypeService = async (type, query) => {
   const isTrending = type === "trending";
-  const page = parseInt(query.pageno) || 1;
-  const limit = parseInt(query.limit) || 4;
-  const all = query.all === "true";
-  const skip = (page - 1) * limit;
+  // const page = parseInt(query.pageno) || 1;
+  // const limit = parseInt(query.limit) || 4;
+  // const all = query.all === "true";
+  // const skip = (page - 1) * limit;
 
-  let hacks;
-  let total;
+  // let hacks;
+  // let total;
 
-  if (all) {
-    hacks = await Hack.find({ trending: isTrending });
-    total = hacks.length;
-  } else {
-    hacks = await Hack.find({ trending: isTrending }).skip(skip).limit(limit);
-    total = await Hack.countDocuments({ trending: isTrending });
-  }
+  // if (all) {
+  //   hacks = await Hack.find({ trending: isTrending });
+  //   total = hacks.length;
+  // } else {
+  //   total = await Hack.countDocuments({ trending: isTrending });
+  // }
+  const hacks = await Hack.find({ trending: isTrending });
+  // .skip(skip)
+  // .limit(limit);
 
   return {
     hacks,
-    total,
-    page: all ? 1 : page,
-    totalPage: all ? 1 : Math.ceil(total / limit),
+    // total,
+    // page: all ? 1 : page,
+    // totalPage: all ? 1 : Math.ceil(total / limit),
   };
 };
 
